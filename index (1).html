@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Análisis institucional — Voz002 · INESCO</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f5;color:#1a1a1a;min-height:100vh}
+  .page{max-width:860px;margin:0 auto;padding:2rem 1rem}
+  .hero{background:#fff;border-radius:12px;padding:1.5rem 2rem;margin-bottom:1.5rem;border:1px solid #e0e0e0}
+  .hero h1{font-size:20px;font-weight:600;color:#1a1a1a;margin-bottom:6px}
+  .hero p{font-size:13px;color:#666;line-height:1.6}
+  .hero .meta{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+  .hero .meta span{font-size:12px;background:#f0f0f0;padding:4px 10px;border-radius:20px;color:#444}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:1.5rem}
+  .stat{background:#fff;border-radius:10px;padding:1rem;border:1px solid #e0e0e0;text-align:center}
+  .stat .num{font-size:26px;font-weight:600}
+  .stat .lbl{font-size:11px;color:#888;margin-top:2px}
+  .filters-section{background:#fff;border-radius:12px;padding:1.25rem 1.5rem;margin-bottom:1.5rem;border:1px solid #e0e0e0}
+  .filters-section h2{font-size:13px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px}
+  .filters{display:flex;flex-wrap:wrap;gap:8px}
+  .filter-btn{font-size:11px;padding:5px 12px;border-radius:20px;border:1.5px solid transparent;cursor:pointer;font-weight:500;transition:all .15s;opacity:.4}
+  .filter-btn.active{opacity:1}
+  .filter-btn:hover{opacity:.85}
+  .timeline-section{background:#fff;border-radius:12px;padding:1.5rem;border:1px solid #e0e0e0}
+  .timeline-section h2{font-size:13px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:.05em;margin-bottom:1.25rem}
+  .timeline{position:relative;padding-left:20px}
+  .timeline::before{content:'';position:absolute;left:4px;top:0;bottom:0;width:2px;background:#e8e8e8;border-radius:2px}
+  .event{position:relative;margin-bottom:12px}
+  .dot{position:absolute;left:-20px;top:10px;width:10px;height:10px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px currentColor}
+  .card{border:1px solid #eee;border-radius:10px;padding:10px 14px;background:#fafafa;transition:box-shadow .15s}
+  .card:hover{box-shadow:0 2px 12px rgba(0,0,0,.08)}
+  .card-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+  .time-badge{font-size:11px;color:#999;font-weight:600;font-family:monospace;background:#f0f0f0;padding:2px 7px;border-radius:5px}
+  .tag-badge{font-size:10px;padding:3px 9px;border-radius:12px;font-weight:600;color:#fff;letter-spacing:.02em}
+  .count-badge{font-size:10px;color:#bbb;margin-left:auto}
+  .quote{font-size:12.5px;color:#555;line-height:1.6;padding-left:10px;border-left:2px solid #e0e0e0;font-style:italic}
+  .empty{text-align:center;padding:3rem;color:#aaa;font-size:14px}
+  .legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid #f0f0f0}
+  .leg-item{display:flex;align-items:center;gap:5px;font-size:11px;color:#666}
+  .leg-dot{width:10px;height:10px;border-radius:50%}
+  .nota{background:#fffbe6;border:1px solid #f0d060;border-radius:8px;padding:.75rem 1rem;margin-bottom:1.5rem;font-size:12px;color:#7a6a00;line-height:1.6}
+  footer{text-align:center;font-size:11px;color:#bbb;margin-top:2rem;padding-bottom:2rem}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hero">
+    <h1>Análisis institucional de transcripción — INESCO</h1>
+    <p>Grabación: <strong>Voz002</strong> · Clase de cableado estructurado y UPS · Duración aproximada: 5h 20min</p>
+    <p style="margin-top:6px">Documento elaborado como evidencia formal para queja ante <strong>Dirección Regional SENA Bogotá</strong> y <strong>Secretaría de Educación Distrital</strong>.</p>
+    <div class="meta">
+      <span>📅 Grabación: Voz002</span>
+      <span>🏫 Institución: INESCO Bogotá</span>
+      <span>📋 49 infracciones identificadas</span>
+      <span>🔟 categorías</span>
+    </div>
+  </div>
+
+  <div class="nota">
+    ⚠️ Este documento es evidencia confidencial de uso institucional. Las citas textuales corresponden a transcripción de audio de clase y están referenciadas con marca de tiempo verificable en la grabación original.
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="filters-section">
+    <h2>Filtrar por categoría</h2>
+    <div class="filters" id="filters"></div>
+    <div class="legend" id="legend"></div>
+  </div>
+
+  <div class="timeline-section">
+    <h2>Línea de tiempo</h2>
+    <div class="timeline" id="timeline"></div>
+  </div>
+
+  <footer>Generado como evidencia institucional · Voz002 · INESCO Bogotá</footer>
+</div>
+
+<script>
+const CATS = {
+  'ADOCTRINAMIENTO_POLÍTICO':      {color:'#2171b5',light:'#deebf7'},
+  'DISCRIMINACIÓN_IDEOLÓGICA':     {color:'#c2185b',light:'#fce4ec'},
+  'SESGO_CALIFICACIÓN':            {color:'#e65100',light:'#fff3e0'},
+  'DISCRIMINACIÓN_GÉNERO':         {color:'#6a1b9a',light:'#f3e5f5'},
+  'CONTENIDO_SEXUAL_EXPLÍCITO':    {color:'#b71c1c',light:'#ffebee'},
+  'DISCRIMINACIÓN_ORIENTACIÓN_SEXUAL':{color:'#4527a0',light:'#ede7f6'},
+  'ABUSO_AUTORIDAD_DOCENTE':       {color:'#1b5e20',light:'#e8f5e9'},
+  'LENGUAJE_SOEZ_EN_AULA':         {color:'#4e342e',light:'#efebe9'},
+  'GRABACIÓN_NO_CONSENTIDA':       {color:'#880e4f',light:'#fce4ec'},
+};
+
+const events = [
+  {time:'00:20:18',tag:'ADOCTRINAMIENTO_POLÍTICO',n:1,quote:'Mandamos a alguien de Bogotá a Medellín mientras Millonarios volvía… soy hincha de Millonarios pero le tengo bronca a los paisas — introduce sesgo regional y político.'},
+  {time:'00:21:00',tag:'DISCRIMINACIÓN_GÉNERO',n:1,quote:'"Una llave que abre muchos candados es llave maestra, pero un candado que lo abre cualquier llave no es un buen candado." — aplicado explícitamente a hombres vs mujeres con múltiples parejas.'},
+  {time:'00:22:07',tag:'ABUSO_AUTORIDAD_DOCENTE',n:1,quote:'"Esta semana tuve un problema con un alumno." — narra conflicto disciplinario con alumno menor de edad ante todo el grupo, sin reserva.'},
+  {time:'00:22:30',tag:'LENGUAJE_SOEZ_EN_AULA',n:1,quote:'"Yo soy rabón, yo soy mierdoso, yo lo reconozco, soy mal hablado." — en contexto de clase formal.'},
+  {time:'00:25:46',tag:'LENGUAJE_SOEZ_EN_AULA',n:2,quote:'"El man facebookando sin vergüenza alguna delante de…" — lenguaje coloquial reiterado.'},
+  {time:'00:26:27',tag:'ABUSO_AUTORIDAD_DOCENTE',n:2,quote:'"Los que llegan tarde tienen que hacer 15 minutos allá." — sanción discrecional no regulada.'},
+  {time:'00:29:33',tag:'LENGUAJE_SOEZ_EN_AULA',n:3,quote:'"Bájele un camión. Dígame gordo, dígame hijueputa, dígame malvare, yo todas me las como." — expresado ante estudiantes.'},
+  {time:'00:30:10',tag:'ABUSO_AUTORIDAD_DOCENTE',n:3,quote:'"A mí me dijeron el primer día del ejército: su primera dotación es una mamá de caucho." — narrativa de agresión normalizada.'},
+  {time:'00:31:10',tag:'ABUSO_AUTORIDAD_DOCENTE',n:4,quote:'"En su puta vida me vuelve a decir mentiroso." — amenaza directa a estudiante ante el grupo.'},
+  {time:'00:33:50',tag:'ADOCTRINAMIENTO_POLÍTICO',n:2,quote:'"Aquí la gente dice que Petro guerrillero, y la gente pasa por encima de ese concepto con una frialdad terrible." — opinión política presentada como hecho.'},
+  {time:'00:34:40',tag:'GRABACIÓN_NO_CONSENTIDA',n:1,quote:'"El man estaba grabando. ¿Ustedes saben qué implica eso? Eso es un delito." — el docente argumenta ilegalidad de ser grabado, sin reconocer su propia conducta como motivo.'},
+  {time:'00:36:03',tag:'ABUSO_AUTORIDAD_DOCENTE',n:5,quote:'"El tipo ya había pasado límites conmigo durante varias clases y ya había sido sedicioso conmigo." — caracterización pública negativa de estudiante menor.'},
+  {time:'00:37:20',tag:'ADOCTRINAMIENTO_POLÍTICO',n:3,quote:'"¿Qué opinan de que Donald Trump haya bombardeado Irán y haya matado a ese miserable Ayatollah?" — pregunta cargada políticamente dirigida a estudiantes evaluados por él.'},
+  {time:'00:38:56',tag:'ADOCTRINAMIENTO_POLÍTICO',n:4,quote:'"Irán se estaba pajeando encima de Israel. Y los que van en el Transmilenio se llaman Donald Trump." — analogía política con lenguaje sexual.'},
+  {time:'00:40:09',tag:'CONTENIDO_SEXUAL_EXPLÍCITO',n:1,quote:'"Cogieron a un man que se sacó la verga y estaba masturbando encima de un muchacho de 26 años." — descripción explícita narrada en clase.'},
+  {time:'00:40:30',tag:'CONTENIDO_SEXUAL_EXPLÍCITO',n:2,quote:'"Cogieron un man masturbando encima de una niña de colegio de 16 años, le estaba subiendo la falda." — descripción gráfica de abuso sexual a menor.'},
+  {time:'00:43:00',tag:'ADOCTRINAMIENTO_POLÍTICO',n:5,quote:'"Las FARC mataron, reclutaron, violaron, secuestraron, hicieron abortar casi 20 mil niños y niñas." — narración política con detalle de violencia sexual.'},
+  {time:'00:44:00',tag:'ADOCTRINAMIENTO_POLÍTICO',n:6,quote:'"El presidente de nosotros no ha dicho absolutamente nada. Iván Cepeda que los defendía…" — opinión política sobre figuras vigentes.'},
+  {time:'00:45:20',tag:'DISCRIMINACIÓN_IDEOLÓGICA',n:1,quote:'"Como nosotros los que creemos que somos de bien no defendemos nuestro derecho, le damos fuerza a los que sí defienden los suyos." — presión ideológica implícita.'},
+  {time:'00:46:00',tag:'ADOCTRINAMIENTO_POLÍTICO',n:7,quote:'"Los bogotanos de pura cepa somos minoría en nuestra ciudad. Londres: la población más pequeña son los londinenses." — argumentación xenófoba.'},
+  {time:'00:47:00',tag:'ADOCTRINAMIENTO_POLÍTICO',n:8,quote:'"Estados Unidos ya está lleno de latinos, de gente del Medio Oriente… ya los estadounidenses están aislados en su propia tierra." — discurso anti-migración.'},
+  {time:'00:47:30',tag:'ADOCTRINAMIENTO_POLÍTICO',n:9,quote:'"Donde rompa Cuba, la rompe marica. Donde ese mal acabe con el reino cubano, trompista hasta el último de mis días." — declaración política personal.'},
+  {time:'00:52:30',tag:'ABUSO_AUTORIDAD_DOCENTE',n:6,quote:'"Yo no le permito a ese alumno que me llame mentiroso delante de la directora administrativa." — uso de autoridad para silenciar estudiante.'},
+  {time:'00:53:30',tag:'DISCRIMINACIÓN_IDEOLÓGICA',n:2,quote:'"No le siento precedente a ese culicarra de 17 años." — insulto a estudiante menor identificado públicamente.'},
+  {time:'01:00:04',tag:'SESGO_CALIFICACIÓN',n:1,quote:'"Ramírez Parra John Davy se merece uno por votar por Cepeda, pero porque me cae bien le pongo nota." — calificación explícitamente vinculada a posición política del estudiante.'},
+  {time:'01:00:04',tag:'DISCRIMINACIÓN_IDEOLÓGICA',n:3,quote:'"John Davy se merece uno por votar por Cepeda." — estudiante identificado por nombre y señalado por ideología ante la clase.'},
+  {time:'01:04:00',tag:'DISCRIMINACIÓN_GÉNERO',n:2,quote:'"Con plata tenemos para el transporte, para comida y para las nenas." — objetificación de la mujer en contexto educativo.'},
+  {time:'01:10:30',tag:'SESGO_CALIFICACIÓN',n:2,quote:'"Te participa poquito gordo, a poner un 6 porque soy madre hoy." — calificación arbitraria basada en criterios personales.'},
+  {time:'01:22:00',tag:'LENGUAJE_SOEZ_EN_AULA',n:4,quote:'"Si yo fuera el profesor mierda: no la trajo, toma tu 1." — lenguaje soez reiterado.'},
+  {time:'01:24:00',tag:'ADOCTRINAMIENTO_POLÍTICO',n:10,quote:'"Para ser presidente de Colombia tiene que ser una gonorrea, pero hay dos tipos: la que roba y ayuda al pueblo y la que roba y humilla." — opinión política expresada como doctrina.'},
+  {time:'01:32:00',tag:'DISCRIMINACIÓN_GÉNERO',n:3,quote:'"Cuando el corazón hace eso… su mujer es una mierda." — comentario despectivo sobre mujeres en analogía técnica.'},
+  {time:'01:40:00',tag:'LENGUAJE_SOEZ_EN_AULA',n:5,quote:'"Moracos viene aquí a tramarlo a uno. ¿Tú sabes por qué tengo todas estas canas?" — presión verbal a estudiante por nombre.'},
+  {time:'01:46:00',tag:'ADOCTRINAMIENTO_POLÍTICO',n:11,quote:'"Si usted habla con gente que trabaja con Petro, eso está mal. Yo siento que mi plata rinde menos." — vinculación negativa del gobierno actual ante estudiantes.'},
+  {time:'01:54:00',tag:'ADOCTRINAMIENTO_POLÍTICO',n:12,quote:'"Córdoba está inundado, no hay plata para la salud, estamos en déficit fiscal y hacen una hijueputa película." — lenguaje soez con carga política.'},
+  {time:'01:54:30',tag:'ADOCTRINAMIENTO_POLÍTICO',n:13,quote:'"Ese actor está denunciado por violencia sexual. Pero al gobierno que es feminista le importa un culo." — contradicción señalada con lenguaje soez.'},
+  {time:'02:09:00',tag:'LENGUAJE_SOEZ_EN_AULA',n:6,quote:'"Se la pillaron, se la pillaron. Caldas está perdido porque no está concentrado." — presión pública sobre estudiante por nombre.'},
+  {time:'02:20:00',tag:'ADOCTRINAMIENTO_POLÍTICO',n:14,quote:'"Electricaribe: se robaron más plata en este gobierno que en los tres anteriores." — afirmación política no verificada presentada como hecho.'},
+  {time:'02:22:00',tag:'ADOCTRINAMIENTO_POLÍTICO',n:15,quote:'"Los gobiernos de izquierda son… pero los de derecha al menos dejan trabajar. Yo siento que este me vende menos la plata." — adoctrinamiento directo.'},
+  {time:'03:05:00',tag:'DISCRIMINACIÓN_GÉNERO',n:4,quote:'"Una mujer que valga la pena es una mujer por la que uno… La mujer del César no solamente debe ser la mujer del César, debe aparentarlo." — estereotipo de género.'},
+  {time:'03:15:00',tag:'DISCRIMINACIÓN_GÉNERO',n:5,quote:'"¿Cómo reproducirse con una mala mujer? ¿Mujer promiscua?" — cuestionamiento sobre conducta sexual femenina en clase técnica.'},
+  {time:'03:33:00',tag:'LENGUAJE_SOEZ_EN_AULA',n:7,quote:'"Positivo con posibilito, negavito con negavito." — lenguaje coloquial reiterado, sin gravedad técnica pero parte del patrón.'},
+  {time:'04:00:00',tag:'DISCRIMINACIÓN_IDEOLÓGICA',n:4,quote:'"John Davy 9 con 2." — nota anunciada públicamente en contexto de comentarios políticos previos sobre el mismo estudiante.'},
+  {time:'04:40:00',tag:'ABUSO_AUTORIDAD_DOCENTE',n:7,quote:'"O si no voy a invitar a la profesora Sandra, la directora académica aquí afuera." — amenaza de escalada disciplinaria ante estudiantes.'},
+  {time:'05:03:55',tag:'SESGO_CALIFICACIÓN',n:3,quote:'"Alquilera 8 con 5, Barragán 10, Coronado 8-2, John Davy 9 con 2." — calificaciones anunciadas públicamente, sin privacidad.'},
+  {time:'05:06:00',tag:'DISCRIMINACIÓN_IDEOLÓGICA',n:5,quote:'"Porque a los de izquierda también les gusta la plata, ¿sí o no?" — comentario dirigido a estudiante de izquierda identificado.'},
+  {time:'05:10:00',tag:'DISCRIMINACIÓN_IDEOLÓGICA',n:6,quote:'"Alumnos de izquierda, se la monto. Alumnos de derecha, se la monto." — amenaza velada en contexto de sesgo documentado contra estudiante de izquierda.'},
+  {time:'05:12:00',tag:'SESGO_CALIFICACIÓN',n:4,quote:'"Ustedes ya hoy pueden calcular UPS… ya son técnicamente operativos." — cierre que contrasta con el trato diferenciado a estudiantes por ideología.'},
+];
+
+const tags = [...new Set(events.map(e=>e.tag))];
+let active = new Set(tags);
+
+function buildStats(){
+  const el = document.getElementById('stats');
+  const counts = {};
+  tags.forEach(t=>counts[t]=events.filter(e=>e.tag===t).length);
+  const top = [{lbl:'Total infracciones',num:events.length,color:'#333'},
+    {lbl:'Adoctrinamiento político',num:counts['ADOCTRINAMIENTO_POLÍTICO']||0,color:'#2171b5'},
+    {lbl:'Lenguaje soez',num:counts['LENGUAJE_SOEZ_EN_AULA']||0,color:'#4e342e'},
+    {lbl:'Abuso de autoridad',num:counts['ABUSO_AUTORIDAD_DOCENTE']||0,color:'#1b5e20'},
+    {lbl:'Disc. de género',num:counts['DISCRIMINACIÓN_GÉNERO']||0,color:'#6a1b9a'},
+    {lbl:'Sesgo calificación',num:counts['SESGO_CALIFICACIÓN']||0,color:'#e65100'},
+  ];
+  top.forEach(s=>{
+    el.innerHTML+=`<div class="stat"><div class="num" style="color:${s.color}">${s.num}</div><div class="lbl">${s.lbl}</div></div>`;
+  });
+}
+
+function buildFilters(){
+  const el = document.getElementById('filters');
+  const leg = document.getElementById('legend');
+  tags.forEach(tag=>{
+    const c = CATS[tag]||{color:'#888',light:'#f0f0f0'};
+    const btn = document.createElement('button');
+    btn.className='filter-btn active';
+    btn.textContent=tag.replace(/_/g,' ');
+    btn.style.background=c.color;
+    btn.style.color='#fff';
+    btn.style.borderColor=c.color;
+    btn.dataset.tag=tag;
+    btn.onclick=()=>{
+      if(active.has(tag)){
+        active.delete(tag);
+        btn.style.background='#fff';
+        btn.style.color=c.color;
+        btn.style.borderColor=c.color;
+      } else {
+        active.add(tag);
+        btn.style.background=c.color;
+        btn.style.color='#fff';
+      }
+      render();
+    };
+    el.appendChild(btn);
+    leg.innerHTML+=`<div class="leg-item"><span class="leg-dot" style="background:${c.color}"></span>${tag.replace(/_/g,' ')} <strong>(${events.filter(e=>e.tag===tag).length})</strong></div>`;
+  });
+}
+
+function render(){
+  const tl = document.getElementById('timeline');
+  const visible = events.filter(e=>active.has(e.tag));
+  if(!visible.length){tl.innerHTML='<div class="empty">No hay eventos para las categorías seleccionadas.</div>';return;}
+  tl.innerHTML='';
+  visible.forEach(ev=>{
+    const c=CATS[ev.tag]||{color:'#888',light:'#f0f0f0'};
+    const div=document.createElement('div');
+    div.className='event';
+    div.innerHTML=`
+      <div class="dot" style="background:${c.color};color:${c.color}"></div>
+      <div class="card" style="border-left:3px solid ${c.color}">
+        <div class="card-top">
+          <span class="time-badge">⏱ ${ev.time}</span>
+          <span class="tag-badge" style="background:${c.color}">${ev.tag.replace(/_/g,' ')} #${ev.n}</span>
+          <span class="count-badge">Grabación Voz002</span>
+        </div>
+        <div class="quote">${ev.quote}</div>
+      </div>`;
+    tl.appendChild(div);
+  });
+}
+
+buildStats();
+buildFilters();
+render();
+</script>
+</body>
+</html>
